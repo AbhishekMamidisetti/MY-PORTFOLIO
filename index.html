@@ -15,7 +15,6 @@
 </head>
 
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
   <div class="reading-progress" aria-hidden="true"></div>
   <div class="site-bar">
     <a class="wordmark" href="#home"><b>AM</b> Abhishek</a>
@@ -29,7 +28,10 @@
     </nav>
     <a class="pill compact" href="#contact">Contact ↗</a>
   </div>
-  <header class="intro" id="home">
+  <header class="orbit-runway" id="home">
+    <div class="intro orbit-hero">
+    <canvas id="scene" role="img" aria-label="Animated full-screen portrait of Abhishek Mamidisetti"></canvas>
+    <canvas id="portrait-cutout" aria-hidden="true"></canvas>
     <div class="intro-copy">
       <p class="kicker">Electronics &amp; communication engineering</p>
       <h1><span>Abhishek</span> <span>Mamidisetti</span></h1>
@@ -37,7 +39,19 @@
       <div class="actions"><a class="pill" href="projects.html">Explore my work ↗</a><a class="pill outline" href="#about">About me ↓</a></div>
       <p class="facts">Hardware · Software · Voice</p>
     </div>
+    <section class="orbit-map" aria-label="Explore projects orbiting Abhishek">
+      <div class="orbit-field">
+        <div class="orbit-path" aria-hidden="true"></div>
+        <div class="orbit-planets"></div>
+      </div>
+      <div class="orbit-controls">
+        <div><span class="orbit-caption">Project orbits</span><span class="orbit-range" aria-live="polite"></span></div>
+        <button type="button" data-step="-1" aria-label="Previous projects">←</button>
+        <button type="button" data-step="1" aria-label="Next projects">→</button>
+      </div>
+    </section>
     <a class="scroll-link" href="#about"><span aria-hidden="true"></span>Scroll to explore</a>
+    </div>
   </header>
 
   <main>

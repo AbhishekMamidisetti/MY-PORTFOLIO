@@ -33,6 +33,12 @@ if (document.getElementById("scene")) {
       const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d", { alpha: false });
 
+      const front = document.getElementById("portrait-cutout");
+      const foreground = front.getContext("2d");
+      const masks = new Array(FRAME_COUNT);
+      const runway = document.querySelector(".orbit-runway");
+      const intro = runway.querySelector(".orbit-hero");
+      let frameDistance = 1;
       let canvasWidth = 0;
       let canvasHeight = 0;
       let targetProgress = 0;
@@ -43,11 +49,15 @@ if (document.getElementById("scene")) {
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.round(window.innerWidth * dpr);
-        const h = Math.round(window.innerHeight * dpr);
+        // Finish within the pinned opening scene, before About starts moving in.
+        frameDistance = Math.max(1, (runway.offsetHeight - intro.offsetHeight) * .9);
+        targetProgress = getScrollProgress();
+        scheduleTick();
+        const w = Math.round(canvas.clientWidth * dpr);
+        const h = Math.round(canvas.clientHeight * dpr);
         if (w !== canvasWidth || h !== canvasHeight) {
-          canvasWidth = canvas.width = w;
-          canvasHeight = canvas.height = h;
+          canvasWidth = front.width = canvas.width = w;
+          canvasHeight = front.height = canvas.height = h;
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = "high";
           lastDrawnIndex = -1;
@@ -56,9 +66,7 @@ if (document.getElementById("scene")) {
       }
 
       function getScrollProgress() {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        if (maxScroll <= 0) return 0;
-        return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        return Math.min(1, Math.max(0, (window.scrollY - runway.offsetTop) / frameDistance));
       }
 
       function findNearestLoadedIndex(desiredIndex) {
@@ -88,6 +96,13 @@ if (document.getElementById("scene")) {
         const drawY = (canvasHeight - drawH) * 0.5;
 
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        foreground.clearRect(0, 0, canvasWidth, canvasHeight);
+        if (masks[usableIndex]) {
+          foreground.drawImage(img, drawX, drawY, drawW, drawH);
+          foreground.globalCompositeOperation = "destination-in";
+          foreground.drawImage(masks[usableIndex], drawX, drawY, drawW, drawH);
+          foreground.globalCompositeOperation = "source-over";
+        }
         lastDrawnIndex = usableIndex;
       }
 
@@ -97,7 +112,7 @@ if (document.getElementById("scene")) {
         lastTime = now;
 
         const diff = targetProgress - currentProgress;
-        if (Math.abs(diff) < 0.0001) {
+        if (targetProgress === 1 || targetProgress === 0 || Math.abs(diff) < 0.0001) {
           currentProgress = targetProgress;
         } else {
           const alpha = 1 - Math.exp(-10 * dt);
@@ -123,6 +138,9 @@ if (document.getElementById("scene")) {
       }
 
       async function loadFrame(index) {
+        const mask = new Image();
+        mask.src = "./portrait-masks/" + FRAME_FILES[index].replace(".jpg", ".png");
+        const readyMask = mask.decode().then(() => { masks[index] = mask; }).catch(() => {});
         const url = `./background/${FRAME_FILES[index]}`;
         try {
           if (location.protocol !== "file:" && "createImageBitmap" in window) {
@@ -145,6 +163,7 @@ if (document.getElementById("scene")) {
           });
         }
 
+        await readyMask;
         const desired = Math.round(currentProgress * (FRAME_COUNT - 1));
         if (index === 0 || index === desired) {
           lastDrawnIndex = -1;
@@ -156,11 +175,13 @@ if (document.getElementById("scene")) {
         targetProgress = getScrollProgress();
         currentProgress = targetProgress;
         const initialIndex = Math.round(currentProgress * (FRAME_COUNT - 1));
-        await loadFrame(initialIndex);
+        // Prioritize both ends for fast scrolling, anchor jumps and scroll restoration.
+        const endpoints = new Set([initialIndex, FRAME_COUNT - 1, 0]);
+        await Promise.all([...endpoints].map(loadFrame));
 
         const queue = [];
         for (let i = 0; i < FRAME_COUNT; i++) {
-          if (i !== initialIndex) queue.push(i);
+          if (!endpoints.has(i)) queue.push(i);
         }
 
         const concurrency = 8;
@@ -187,6 +208,9 @@ if (document.getElementById("scene")) {
 
       window.addEventListener("resize", resizeCanvas, { passive: true });
 
+      const sizeObserver = new ResizeObserver(resizeCanvas);
+      sizeObserver.observe(runway);
+      sizeObserver.observe(canvas);
       resizeCanvas();
       preloadAll();
     })();
@@ -638,6 +662,85 @@ const prProjects = [
       prCard.append(prPhoto,prBody);
       document.querySelector("#"+prCategories[prItem.category]+" .project-gallery").append(prCard);
     });
+  }
+
+  const orbitMap = document.querySelector(".orbit-map");
+  if (orbitMap && prProjects.length) {
+    const planets = orbitMap.querySelector(".orbit-planets");
+    const range = orbitMap.querySelector(".orbit-range");
+    const pageSize = 4;
+    const pages = Math.ceil(prProjects.length / pageSize);
+    let page = 0;
+
+    let phase = .1;
+    let radiusX = 0, radiusY = 0;
+    let visible = false, frame = 0, previous = 0;
+    function positionPlanets() {
+      const nodes = planets.children;
+      for (let i = 0; i < nodes.length; i++) {
+        const angle = 2 * Math.PI * (phase + i / nodes.length);
+        nodes[i].style.setProperty("--dx", (radiusX * Math.cos(angle)).toFixed(2) + "px");
+        nodes[i].style.setProperty("--dy", (radiusY * Math.sin(angle)).toFixed(2) + "px");
+      }
+    }
+    function revolve(now) {
+      phase = (phase + Math.min(now - previous, 64) / 100000) % 1;
+      previous = now;
+      positionPlanets();
+      frame = requestAnimationFrame(revolve);
+    }
+    function syncOrbit() {
+      cancelAnimationFrame(frame);
+      if (!visible || document.hidden || prReduced.matches || prDialog.open ||
+          (prHover.matches && orbitMap.matches(":hover")) ||
+          planets.querySelector(":focus-visible")) return;
+      previous = performance.now();
+      frame = requestAnimationFrame(revolve);
+    }
+    new ResizeObserver(([entry]) => {
+      radiusX = entry.contentRect.width * .37;
+      radiusY = entry.contentRect.height * .36;
+      positionPlanets();
+    }).observe(planets);
+    for (const event of ["pointerenter","pointerleave","focusin","focusout"]) {
+      orbitMap.addEventListener(event, () => queueMicrotask(syncOrbit));
+    }
+    prDialog.addEventListener("close",syncOrbit);
+    document.addEventListener("visibilitychange",syncOrbit);
+    prReduced.addEventListener("change",syncOrbit);
+
+    function renderPlanets() {
+      const start = page * pageSize;
+      const items = prProjects.slice(start, start + pageSize);
+      planets.replaceChildren();
+      items.forEach(project => {
+        const planet = prElement("button", "orbit-planet");
+        planet.type = "button";
+        planet.title = project.title;
+        planet.setAttribute("aria-label", "Explore " + project.title);
+        planet.setAttribute("aria-haspopup", "dialog");
+        const globe = prElement("span", "orbit-globe");
+        globe.append(prPicture(project));
+        planet.append(globe, prElement("span", "orbit-name", project.title));
+        planet.onclick = () => prOpen(project, planet);
+        planets.append(planet);
+      });
+      positionPlanets();
+      range.textContent = prNumber(start) + "–" + prNumber(start + items.length - 1) + " / " + prProjects.length;
+    }
+
+    orbitMap.querySelectorAll("[data-step]").forEach(control => {
+      control.hidden = pages < 2;
+      control.onclick = () => {
+        page = (page + Number(control.dataset.step) + pages) % pages;
+        renderPlanets();
+      };
+    });
+    renderPlanets();
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncOrbit();
+    }).observe(orbitMap);
   }
 
   if (!prRoll) return;
