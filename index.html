@@ -7,43 +7,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhishek Mamidisetti | Engineering Portfolio</title>
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./site-assets/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./site-assets/style.css">
-
-  <!--
-    - google font link
-  -->
+  <link rel="icon" href="./site-assets/logo.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./portfolio.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
   <div class="site-bar">
-    <a class="wordmark" href="#home">Abhishek</a>
+    <a class="wordmark" href="#home"><b>AM</b> Abhishek</a>
     <nav class="section-nav" aria-label="Portfolio sections">
       <a href="#about">About</a>
       <a href="#resume">Resume</a>
       <a href="projects.html">Projects</a>
       <a href="#awards">Awards</a>
       <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+
     </nav>
+    <a class="pill compact" href="#contact">Contact ↗</a>
   </div>
   <header class="intro" id="home">
     <div class="intro-copy">
-      <h1><em>ABHISHEK <span>MAMIDISETTI</span></em></h1>
-      <p class="hero-summary">Embedded systems, computer vision<br>and civic technology.</p>
-      <a class="work-link" href="projects.html">Explore my work</a>
+      <p class="kicker">Electronics &amp; communication engineering</p>
+      <h1><span>Abhishek</span> <span>Mamidisetti</span></h1>
+      <p class="hero-summary">I build with embedded systems, computer vision and civic technology.</p>
+      <div class="actions"><a class="pill" href="projects.html">Explore my work ↗</a><a class="pill outline" href="#about">About me ↓</a></div>
+      <p class="facts">Hardware · Software · Voice</p>
     </div>
     <a class="scroll-link" href="#about"><span aria-hidden="true"></span>Scroll to explore</a>
   </header>
@@ -51,7 +43,7 @@
   <main>
     <div class="main-content">
       <article id="about">
-        <h2 class="article-title">About me</h2>
+        <p class="kicker">01 / Profile</p><h2>About me</h2><p class="deck">From electronic circuits to the human voice.</p>
         <p class="about-text">My interests include Embedded Systems, VLSI Design, Semiconductor Technologies, Digital Electronics, and Quantum Computing.</p>
         <p class="about-text">I am committed to building a solid foundation in Electronics, Signal Processing, and Programming — while continuously developing skills in tools and technologies relevant to the Embedded Systems, VLSI, and Quantum Computing industry.</p>
         <p class="about-text">Beyond my engineering pursuits, I am also an active Dubbing Artist and an AI Prompt Engineer — helping individuals and companies unlock the true potential of Artificial Intelligence. Many businesses today have access to powerful AI tools but struggle to use them effectively — I bridge that gap by crafting precise prompts and AI workflows that deliver real results.</p>
@@ -67,8 +59,15 @@
         </dl>
         <p class="about-text">I am actively seeking opportunities to grow through Internships, Industry Projects, and meaningful collaborations with professionals and mentors in the field of Electronics, AI, Quantum Computing, and Technology.</p>
       </article>
+      <section id="pr-roll" aria-labelledby="pr-heading">
+        <div class="pr-backdrop" aria-hidden="true"></div>
+        <header class="pr-header"><p class="pr-label">02 / Projects</p><h2 id="pr-heading">Project roll</h2>
+        <p>Rescue drones, civic tools and experiments in electronics.</p>
+        <div class="pr-actions"><a href="projects.html">Explore all projects ↗</a><button id="pr-mode" type="button" aria-pressed="false">Browse as grid</button></div></header>
+        <div id="pr-rows"></div>
+      </section>
       <article id="resume">
-        <h2 class="article-title">Résumé</h2>
+        <p class="kicker">03 / Experience</p><h2>Résumé</h2><p class="deck">Engineering, software development and creative work.</p>
         <section>
           <h3 class="h3">Experience</h3>
           <dl class="evidence">
@@ -104,30 +103,31 @@
         </section>
       </article>
       <article id="skills">
-        <h2 class="article-title">Skills in practice</h2>
-        <dl class="evidence">
-          <dt>Computer vision</dt><dd>Video processing and person detection in VECTRA-THERM using Python, OpenCV and YOLOv8.</dd>
-          <dt>Digital electronics</dt><dd>Sensor inputs, comparator circuits and low-cost component selection in the SafeAir team prototype.</dd>
-          <dt>Simulation</dt><dd>MATLAB App Designer interfaces and plots for satellite passes and communication links.</dd>
-          <dt>Web development and AI integration</dt><dd>Multilingual interfaces in Smart Bharat and speech-to-petition drafting in AwaazNyaya.</dd>
-          <dt>Technical communication</dt><dd>Project reports, architecture proposals and pitch presentations for hardware and civic-tech projects.</dd>
+        <p class="kicker">04 / Strengths</p><h2>Skills in practice</h2><p class="deck">The tools I use and the projects where I use them.</p>
+        <dl class="evidence strength-grid">
+          <div class="strength"><dt>Computer vision</dt><dd>Video processing and person detection in VECTRA-THERM using Python, OpenCV and YOLOv8.</dd></div>
+          <div class="strength"><dt>Digital electronics</dt><dd>Sensor inputs, comparator circuits and low-cost component selection in the SafeAir team prototype.</dd></div>
+          <div class="strength"><dt>Simulation</dt><dd>MATLAB App Designer interfaces and plots for satellite passes and communication links.</dd></div>
+          <div class="strength"><dt>Web development and AI integration</dt><dd>Multilingual interfaces in Smart Bharat and speech-to-petition drafting in AwaazNyaya.</dd></div>
+          <div class="strength"><dt>Technical communication</dt><dd>Project reports, architecture proposals and pitch presentations for hardware and civic-tech projects.</dd></div>
         </dl>
       </article>
       <article id="awards">
-        <h2 class="article-title">Competition highlights</h2>
+        <p class="kicker">05 / Awards</p><h2>Competition highlights</h2><p class="deck">Pitching low-cost hardware and presenting rescue technology.</p>
         <ul class="certificate-list">
           <li><strong>Ventura 2.0 · First prize</strong><br>₹5,000 startup pitching award for SafeAir.</li>
           <li><strong>NEXORA 2026 · First prize</strong><br>₹2,000 project expo award for the autonomous rescue drone project.</li>
           <li><strong>Smart India Hackathon</strong><br>Participated in the college selection process with a disaster-response UAV proposal.</li>
         </ul>
       </article>
+      <article id="next"><p class="kicker">06 / Exploration</p><h2>What’s next</h2><p class="deck">Quantum circuits and algorithms are my current focus.</p><p>I’m looking for internships and industry projects in electronics, AI and quantum computing.</p></article>
     </div>
   </main>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="contact-panel">
       <div class="contact-intro">
-        <h2 id="contact-title">Let’s connect</h2>
-        <p>Have a project in mind or an opportunity to share? I’d like to hear from you.</p>
+        <p class="kicker">07 / Contact</p><h2 id="contact-title">Let’s connect</h2>
+        <p>Have a project in mind or an opportunity to share? I’d like to hear from you.</p><a class="pill" href="mailto:abhishekmamidisetti2008@gmail.com">Email me ↗</a>
       </div>
       <ul class="contact-links">
         <li>
@@ -148,16 +148,12 @@
     </div>
   </section>
   <footer class="site-footer">
-    <a class="wordmark" href="#home">Abhishek</a>
-    <a href="#home">Back to top</a>
+    <div><strong>Abhishek Mamidisetti</strong><small>© Abhishek Mamidisetti</small></div>
+    <nav aria-label="Portfolio footer"><a href="#about">About</a><a href="projects.html">Projects</a><a href="#home">Back to top ↑</a></nav>
+    <nav aria-label="Contact links"><a href="mailto:abhishekmamidisetti2008@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/abhishek-mamidisetti">LinkedIn ↗</a></nav>
   </footer>
-
-
-
-
-
-
-  <script src="./portrait.js"></script>
+  <dialog id="pr-dialog" aria-labelledby="pr-title"><button type="button" class="pr-close" aria-label="Close project details" autofocus>×</button><div id="pr-details"></div></dialog>
+  <script src="script.js"></script>
 </body>
 
 </html>

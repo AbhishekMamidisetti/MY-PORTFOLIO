@@ -7,40 +7,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Abhishek Mamidisetti</title>
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./site-assets/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./site-assets/style.css">
-
-  <!--
-    - google font link
-  -->
+  <link rel="icon" href="./site-assets/logo.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./portfolio.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="projects-page" id="top">
+  <div class="reading-progress" aria-hidden="true"></div>
   <div class="site-bar">
-    <a class="wordmark" href="index.html">Abhishek</a>
+    <a class="wordmark" href="index.html"><b>AM</b> Abhishek</a>
     <nav class="section-nav" aria-label="Portfolio sections">
       <a href="index.html#about">About</a>
       <a href="index.html#resume">Resume</a>
       <a href="projects.html" aria-current="page">Projects</a>
       <a href="index.html#awards">Awards</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
+
     </nav>
+    <a class="pill compact" href="index.html#contact">Contact ↗</a>
   </div>
   <main class="projects-main">
     <section class="projects-intro" aria-labelledby="projects-title">
-      <h1 id="projects-title">Projects</h1>
+      <p class="kicker">01 / Portfolio</p><h1 id="projects-title">Projects</h1>
       <p>Explore my work in rescue technology, civic software, embedded systems, and simulation. The gallery includes concept renderings, along with a live demo and presentation where available.</p>
       <nav class="project-jumps" aria-label="Project categories">
         <a href="#rescue">Disaster response</a>
@@ -49,100 +39,27 @@
       </nav>
     </section>
     <section class="project-category" id="rescue" aria-labelledby="rescue-title">
-      <h2 class="article-title" id="rescue-title">Disaster response and safety</h2>
-      <div class="project-gallery">
-        <section class="project-feature flagship">
-          <a class="project-visual" href="project-images/vectra-therm.jpg" aria-label="View full image for VECTRA-THERM"><img src="project-images/vectra-therm.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Rescue dashboard showing aerial video and a thermal view of a flooded street"></a>
-          <div class="project-copy"><p class="specialty">Featured project · Disaster response</p>
-          <h3>VECTRA-THERM</h3>
-          <p>When floods cut communications or smoke obscures a building, a responder needs to know where to look. I explored how a rescue drone could send live video to a command centre and flag people for a responder to inspect.</p>
-          <h4>Video and detection</h4>
-          <p>The interface displays webcam and drone video, offers six visualization modes and highlights people detected by YOLOv8. The software stack includes Python, OpenCV, FastAPI and React.</p>
-          <h4>Flight architecture</h4>
-          <p>The hardware design pairs thermal sensing and LiDAR with onboard processing for navigation without GPS.</p>
-          <a class="work-link" href="project-docs/vectra-therm-presentation.pdf" target="_blank" rel="noopener">View project presentation (PDF)</a></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/safeair.jpg" aria-label="View full image for SafeAir"><img src="project-images/safeair.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Gas detector mounted beside a kitchen ventilation fan"></a>
-          <div class="project-copy"><h3 class="h3">SafeAir</h3><p>A low-cost LPG leak detector for kitchens. A sensor circuit triggers an audible alert and ventilation without a microcontroller. The six-person team’s report puts the prototype cost at approximately ₹485.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/ghostgrid.jpg" aria-label="View full image for NIDAR-X GHOSTGRID"><img src="project-images/ghostgrid.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Indoor rescue drone beside a tablet displaying a LiDAR room map"></a>
-          <div class="project-copy"><h3 class="h3">NIDAR-X GHOSTGRID</h3><p>I documented a GPS-independent indoor rescue drone architecture. The design combines a flight controller and onboard computing with LiDAR and depth sensing for room mapping and survivor localization.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/lora.jpg" aria-label="View full image for LoRa Mesh Network for Disaster Response"><img src="project-images/lora.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Radio relay nodes and a tablet showing local network coverage"></a>
-          <div class="project-copy"><h3 class="h3">LoRa Mesh Network for Disaster Response</h3><p>I explored a local radio network for rescue teams when cellular service fails. The design considers ground nodes, drone-assisted coverage and a MATLAB simulation.</p></div>
-        </section>
-      </div>
+      <p class="kicker">02 / Projects</p><h2 id="rescue-title">Disaster response and safety</h2>
+      <p class="deck">Rescue systems for smoke, floods and disrupted communications.</p>
+      <div class="project-gallery"></div>
     </section>
     <section class="project-category" id="software" aria-labelledby="software-title">
-      <h2 class="article-title" id="software-title">Software, AI and civic technology</h2>
-      <div class="project-gallery">
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/movienight.jpg" aria-label="View full image for MovieNight AI"><img src="project-images/movienight.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="MovieNight AI preview showing film choices for a group vote"></a>
-          <div class="project-copy">
-            <h3 class="h3">MovieNight AI</h3>
-            <p>A group movie picker where people suggest films and vote on what to watch together.</p>
-            <a class="work-link" href="https://movienight.space/">Open MovieNight AI</a>
-          </div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/roamly.jpg" aria-label="View full image for Roamly"><img src="project-images/roamly.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Roamly preview showing a travel itinerary"></a>
-          <div class="project-copy">
-            <h3 class="h3">Roamly</h3>
-            <p>An AI travel planner that helps turn a destination and trip preferences into an itinerary.</p>
-            <a class="work-link" href="https://roamly-travel-planner-blond.vercel.app/">Open Roamly</a>
-          </div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/awaaznyaya.jpg" aria-label="View full image for AwaazNyaya"><img src="project-images/awaaznyaya.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Phone displaying a spoken complaint and an English petition draft"></a>
-          <div class="project-copy"><h3 class="h3">AwaazNyaya</h3><p>I built a voice-first tool for people who know what they want to report but need help writing a formal complaint. A user speaks in a familiar language, reviews the English draft and files it themselves.</p><a class="work-link" href="https://awaaznyaya.aheadtune8.chatgpt.site/">Open AwaazNyaya</a></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/smart-bharat.jpg" aria-label="View full image for Smart Bharat"><img src="project-images/smart-bharat.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Multilingual civic services dashboard on a laptop"></a>
-          <div class="project-copy"><h3 class="h3">Smart Bharat</h3><p>A civic information companion built with Next.js 14 and a server-side Anthropic integration. The interface supports English, Hindi and Telugu.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/xray.jpg" aria-label="View full image for Bone Fracture Detection Using X-ray Images"><img src="project-images/xray.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Paired wrist X-rays with a candidate region highlighted"></a>
-          <div class="project-copy"><h3 class="h3">Bone Fracture Detection Using X-ray Images</h3><p>I explored a MATLAB image-processing workflow for identifying possible fractures in X-rays. The work covers modelling and evaluation planning.</p></div>
-        </section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">Browser Storage Explorer Extension</h3><p>I built a Chrome extension to search, filter and manage local storage, session storage and cookies, with storage size estimates. It uses JavaScript, HTML, CSS and Chrome Extension APIs.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">Collaborative Whiteboard Application</h3><p>I built a responsive whiteboard with canvas-based rendering and drawing tools for collaboration.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">AI-Powered Face Emotion Recognition System</h3><p>I studied image preprocessing and machine learning classification for facial expression analysis and explored how the results could be displayed in an augmented reality interface.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">PRISM AI — Personal Intelligence System</h3><p>I designed a digital twin and decision-support platform and explored AI agents, failure simulation and workflow automation with large language models.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">Smart Attendance System Using Face Recognition</h3><p>Studied OpenCV face recognition workflows and secure storage for attendance records.</p></div></section>
-      </div>
+      <p class="kicker">03 / Projects</p><h2 id="software-title">Software, AI and civic technology</h2>
+      <p class="deck">Tools for everyday decisions, civic access and collaboration.</p>
+      <div class="project-gallery"></div>
     </section>
     <section class="project-category" id="systems" aria-labelledby="systems-title">
-      <h2 class="article-title" id="systems-title">Embedded systems and simulations</h2>
-      <div class="project-gallery">
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/satellite.jpg" aria-label="View full image for Satellite Pass and Doppler Simulator"><img src="project-images/satellite.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Ground track, Doppler curve and signal comparison on a simulator display"></a>
-          <div class="project-copy"><h3 class="h3">Satellite Pass and Doppler Simulator</h3><p>I worked on the simulation interface for exploring satellite trajectories and Doppler shift. Plots compare signal-to-noise ratios under clear skies and in rain.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/vehicle.jpg" aria-label="View full image for Autonomous Vehicle Simulation"><img src="project-images/vehicle.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Simulated Indian road with obstacle markers and a driving path"></a>
-          <div class="project-copy"><h3 class="h3">Autonomous Vehicle Simulation</h3><p>I worked on requirements for an Indian-road driving environment, including how a simulated vehicle should handle obstacles and adapt its movement.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/airmouse.jpg" aria-label="View full image for AirMouse"><img src="project-images/airmouse.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Handheld motion controller selecting a file on a monitor"></a>
-          <div class="project-copy"><h3 class="h3">AirMouse</h3><p>I outlined how hand movement could control an on-screen cursor and documented the component requirements for the AirMouse.</p></div>
-        </section>
-        <section class="project-feature">
-          <a class="project-visual" href="project-images/esp8266.jpg" aria-label="View full image for ESP8266 Wi-Fi Portal"><img src="project-images/esp8266.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Microcontroller beside a phone displaying its local Wi-Fi portal"></a>
-          <div class="project-copy"><h3 class="h3">ESP8266 Wi-Fi Portal</h3><p>I explored a browser interface for an ESP8266 device, with the microcontroller serving a lightweight portal over Wi-Fi.</p></div>
-        </section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">IoT-Based Smart Home Automation System</h3><p>Explored Arduino, sensors and wireless communication for mobile appliance control and energy-efficient automation.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">FPGA-Based Digital Clock Using Verilog</h3><p>Designed digital clock logic in Verilog and studied FPGA implementation, hardware verification and timing analysis.</p></div></section>
-        <section class="project-feature"><div class="project-copy"><h3 class="h3">Quantum Circuit Simulator</h3><p>Studied qubits, gates and algorithms and investigated simulation environments for quantum circuits.</p></div></section>
-      </div>
+      <p class="kicker">04 / Projects</p><h2 id="systems-title">Embedded systems and simulations</h2>
+      <p class="deck">Circuit design, motion interfaces and engineering simulations.</p>
+      <div class="project-gallery"></div>
     </section>
   </main>
   <footer class="site-footer">
-    <a class="wordmark" href="index.html">Abhishek</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="#top">Back to top</a>
+    <div><strong>Abhishek Mamidisetti</strong><small>© Abhishek Mamidisetti</small></div>
+    <nav aria-label="Portfolio footer"><a href="index.html#about">About</a><a href="projects.html">Projects</a><a href="#top">Back to top ↑</a></nav>
+    <nav aria-label="Contact links"><a href="mailto:abhishekmamidisetti2008@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/abhishek-mamidisetti">LinkedIn ↗</a></nav>
   </footer>
+  <dialog id="pr-dialog" aria-labelledby="pr-title"><button type="button" class="pr-close" aria-label="Close project details" autofocus>×</button><div id="pr-details"></div></dialog>
+  <script src="script.js"></script>
 </body>
 </html>
