@@ -286,3 +286,65 @@ main,.contact-section,.site-footer { position: relative; }
 @media(prefers-reduced-motion:reduce) {
   #portrait-cutout { background: url("background/ezgif-frame-001.jpg") center/cover; mask: url("portrait-masks/ezgif-frame-001.png") center/cover; }
 }
+
+/* Section index and scroll-linked typography */
+.section-rail {
+  position: fixed;
+  right: .65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: grid;
+  gap: .15rem;
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #151117e8;
+  backdrop-filter: blur(12px);
+}
+.section-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .38rem .55rem;
+  border-radius: 9px;
+  color: #ded1db;
+  font-size: .73rem;
+}
+.section-rail a::after {
+  content: "";
+  width: .43rem;
+  height: .43rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.section-rail a[aria-current] { color: var(--accent); background: #ffb4ce16; }
+.section-rail a[aria-current]::after { background: var(--accent); }
+.scroll-section { overflow: clip; }
+.scroll-section > h2 { color: var(--ink); }
+@media (min-width: 1050px) {
+  .scroll-section { padding-right: max(var(--gutter), 12.5rem) !important; }
+}
+@media (max-width: 1049px) {
+  .section-rail {
+    inset: auto .45rem .45rem;
+    transform: none;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+  }
+  .section-rail a { justify-content: center; text-align: center; padding-inline: .2rem; line-height: 1.2; }
+  .section-rail a::after { display: none; }
+  body:has(.section-rail) .site-footer { padding-bottom: 5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-section > h2 {
+    animation: none;
+    opacity: var(--section-title-opacity,1);
+    transform: translateX(min(var(--section-travel,0px),72vw));
+  }
+  .scroll-section > :not(h2) {
+    opacity: var(--section-content-opacity,1);
+    transform: translateY(var(--section-lift,0px));
+  }
+  .scroll-section:focus-within > * { opacity: 1; transform: none; }
+}

@@ -913,3 +913,60 @@ const prProjects = [
     button.addEventListener("pointerleave", () => button.style.removeProperty("transform"));
   }
 })();
+
+(() => {
+  const sections = [...document.querySelectorAll("#about, #resume, #skills, #awards")];
+  if (!sections.length) return;
+
+  const rail = document.createElement("nav");
+  rail.className = "section-rail";
+  rail.setAttribute("aria-label", "Section index");
+  const entries = sections.map(section => {
+    const title = section.querySelector("h2");
+    const link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = title.textContent;
+    rail.append(link);
+    section.classList.add("scroll-section");
+    return {section, title, link};
+  });
+  document.body.append(rail);
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let pending = false;
+
+  function updateSections() {
+    pending = false;
+    const height = innerHeight;
+    const layouts = entries.map(entry => {
+      const {top, bottom} = entry.section.getBoundingClientRect();
+      return {...entry, top, bottom, titleLeft: entry.title.offsetLeft,
+        linkLeft: entry.link.getBoundingClientRect().left};
+    });
+    const current = layouts.find(entry => entry.top <= height * .48 && entry.bottom > height * .48);
+    for (const entry of layouts) {
+      const {section, top, bottom, titleLeft, linkLeft, link} = entry;
+      const enter = clamp((height * .91 - top) / (height * .53));
+      const exit = clamp((bottom - height * .15) / (height * .37));
+      const eased = enter * enter * (3 - 2 * enter);
+      section.style.setProperty("--section-travel", Math.max(0, linkLeft - titleLeft) * (1 - eased) + "px");
+      section.style.setProperty("--section-title-opacity", eased);
+      section.style.setProperty("--section-content-opacity", Math.max(.12, Math.min(enter, exit)));
+      section.style.setProperty("--section-lift", (1 - enter) * 26 - (1 - exit) * 18 + "px");
+      if (entry === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(updateSections);
+  }
+
+  addEventListener("scroll", schedule, {passive:true});
+  addEventListener("resize", schedule, {passive:true});
+  reduced.addEventListener("change", schedule);
+  schedule();
+})();
