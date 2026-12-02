@@ -1,6 +1,6 @@
 # Abhishek Mamidisetti · Engineering Portfolio
 
-A personal portfolio for my work in embedded systems, software, AI, civic technology, and engineering simulation. The homepage introduces my experience and skills, and the dedicated Projects page brings together 19 projects and academic explorations.
+A personal portfolio for my work in embedded systems, software, AI, civic technology, and engineering simulation. The homepage introduces my experience and skills, and the dedicated Projects page brings together 21 projects and academic explorations.
 
 ## Explore the portfolio
 
